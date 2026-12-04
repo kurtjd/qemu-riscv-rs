@@ -2,8 +2,7 @@
 //!
 //! Uses the CLINT MTIMER peripheral to manage time.
 use core::cell::RefCell;
-use embassy_sync::blocking_mutex::Mutex;
-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+use critical_section::Mutex;
 use embassy_time_driver::Driver;
 use embassy_time_queue_utils::Queue;
 
@@ -17,7 +16,7 @@ fn machine_timer_handler() {
 }
 
 struct MtimerDriver {
-    queue: Mutex<CriticalSectionRawMutex, RefCell<Queue>>,
+    queue: Mutex<RefCell<Queue>>,
 }
 
 impl MtimerDriver {
