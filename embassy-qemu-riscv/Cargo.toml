@@ -38,3 +38,6 @@ embedded-hal-async.workspace = true
 embedded-io.workspace = true
 embedded-io-async.workspace = true
 embedded-mcu-hal.workspace = true
+
+[dev-dependencies]
+critical-section = { workspace = true, features = ["std"] }
